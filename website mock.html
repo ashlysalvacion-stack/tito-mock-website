@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verda — Organic Detox Drinks</title>
+<meta name="description" content="Verda makes cold-pressed organic detox drinks grown on Marinduque farms and delivered fresh for everyday wellness.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Mulish:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBFCFA; --surface:#FFFFFF; --ink:#1E2B23; --ink-soft:#5B6B61;
+    --green:#43795C; --green-deep:#2F5942; --sage:#E7F0E8; --sage-line:#D8E5D9; --honey:#C49A4A;
+    --shadow:0 18px 40px -24px rgba(31,42,36,.45); --shadow-soft:0 10px 30px -22px rgba(31,42,36,.4);
+    --r:18px; --maxw:1140px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth}
+  body{font-family:"Mulish",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3,.display{font-family:"Fraunces",Georgia,serif;font-weight:500;line-height:1.08;letter-spacing:-.01em}
+  a{color:inherit;text-decoration:none}
+  svg{display:block}
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--green)}
+
+  .btn{display:inline-flex;align-items:center;gap:.5rem;font-family:"Mulish";font-weight:600;font-size:.95rem;padding:.85rem 1.6rem;border-radius:100px;border:1.5px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+  .btn-primary{background:var(--green-deep);color:#fff}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 24px -12px rgba(47,89,66,.6)}
+  .btn-primary.added{background:var(--honey)}
+  .btn-ghost{background:transparent;color:var(--green-deep);border-color:var(--sage-line)}
+  .btn-ghost:hover{background:var(--sage)}
+
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(251,252,250,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--sage-line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{display:flex;align-items:center;gap:.55rem;font-family:"Fraunces";font-size:1.45rem;font-weight:600;letter-spacing:-.02em;color:var(--green-deep);cursor:pointer}
+  .brand .mark{width:26px;height:26px;flex:0 0 auto}
+  .nav-links{display:flex;align-items:center;gap:2rem}
+  .nav-links a{font-size:.95rem;font-weight:500;color:var(--ink-soft);transition:color .15s;cursor:pointer}
+  .nav-links a:hover{color:var(--green-deep)}
+  .nav-right{display:flex;align-items:center;gap:1.1rem}
+  .cart{position:relative;display:flex;align-items:center;gap:.4rem;font-weight:600;font-size:.9rem;color:var(--green-deep);background:var(--sage);padding:.5rem .9rem;border-radius:100px;cursor:pointer;transition:background .15s,transform .15s}
+  .cart:hover{background:var(--sage-line)}
+  .cart-count{min-width:18px;text-align:center}
+  .menu-toggle{display:none;background:none;border:none;cursor:pointer;padding:6px}
+  .menu-toggle span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0;transition:.25s}
+
+  .hero{position:relative;padding:84px 0 96px;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  .hero h1{font-size:clamp(2.6rem,5.4vw,4.3rem);margin:18px 0 22px}
+  .hero h1 em{font-style:italic;color:var(--green)}
+  .hero p.lead{font-size:1.13rem;color:var(--ink-soft);max-width:30ch;margin-bottom:30px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-visual{position:relative;display:flex;justify-content:center;align-items:center;min-height:420px}
+  .glow{position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle at 50% 45%,rgba(95,168,115,.35),rgba(95,168,115,.05) 60%,transparent 72%);filter:blur(6px);z-index:0}
+  .hero-bottle{position:relative;z-index:1;width:200px;animation:float 6s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+  .leaf-accent{position:absolute;z-index:2;opacity:.9}
+  .leaf-accent.l1{top:18%;left:14%;width:62px;transform:rotate(-18deg)}
+  .leaf-accent.l2{bottom:14%;right:12%;width:78px;transform:rotate(150deg)}
+
+  .values{background:var(--green-deep);color:#fff}
+  .values .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 40px;padding:20px 24px;font-size:.9rem;letter-spacing:.04em}
+  .values span{display:flex;align-items:center;gap:.5rem;opacity:.92}
+  .values .dot{width:5px;height:5px;border-radius:50%;background:var(--honey)}
+
+  section.block{padding:90px 0}
+  .head{max-width:560px;margin-bottom:48px}
+  .head h2{font-size:clamp(2rem,3.6vw,2.8rem);margin:14px 0 14px}
+  .head p{color:var(--ink-soft);font-size:1.05rem}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .card{background:var(--surface);border:1px solid var(--sage-line);border-radius:var(--r);padding:26px 24px 22px;text-align:center;transition:transform .22s ease,box-shadow .22s ease;display:flex;flex-direction:column;align-items:center;cursor:pointer}
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .card:hover .view-hint{opacity:1}
+  .card .bottle-wrap{height:150px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:18px}
+  .card .bottle-wrap svg{width:78px;filter:drop-shadow(0 14px 16px rgba(31,42,36,.12))}
+  .card h3{font-size:1.35rem;margin-bottom:6px}
+  .card .desc{font-size:.92rem;color:var(--ink-soft);min-height:42px;margin-bottom:6px}
+  .view-hint{font-size:.78rem;font-weight:600;color:var(--green);opacity:.55;margin-bottom:14px;transition:opacity .18s}
+  .card .row{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:auto;gap:10px}
+  .price{font-family:"Fraunces";font-size:1.3rem;font-weight:600;color:var(--green-deep)}
+  .price small{font-family:"Mulish";font-size:.7rem;font-weight:600;color:var(--ink-soft);letter-spacing:.04em}
+  .add{background:var(--sage);color:var(--green-deep);border:none;border-radius:100px;padding:.6rem 1.15rem;font-family:"Mulish";font-weight:700;font-size:.85rem;cursor:pointer;transition:.16s}
+  .add:hover{background:var(--green-deep);color:#fff}
+  .add.added{background:var(--honey);color:#fff}
+
+  .promise{background:var(--sage)}
+  .promise-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .promise h2{font-size:clamp(2rem,3.6vw,2.7rem);margin:14px 0 18px}
+  .promise p{color:var(--ink-soft);margin-bottom:16px;font-size:1.05rem}
+  .promise-points{list-style:none;display:grid;gap:14px;margin-top:10px}
+  .promise-points li{display:flex;gap:12px;align-items:flex-start;font-size:.98rem}
+  .promise-points .ic{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--green);margin-top:2px}
+  .promise-card{background:#fff;border-radius:var(--r);padding:40px;box-shadow:var(--shadow-soft);text-align:center}
+  .promise-card .big{font-family:"Fraunces";font-size:3.2rem;color:var(--green);line-height:1}
+  .promise-card .big-label{color:var(--ink-soft);font-size:.95rem;margin-top:6px}
+  .promise-card hr{border:none;border-top:1px solid var(--sage-line);margin:24px 0}
+
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+  .contact-info p{color:var(--ink-soft);margin:14px 0}
+  .contact-info .line{display:flex;gap:12px;align-items:center;margin:14px 0;font-weight:500}
+  .contact-info .line span{color:var(--green)}
+  .form{background:var(--surface);border:1px solid var(--sage-line);border-radius:var(--r);padding:30px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:.82rem;font-weight:600;margin-bottom:6px;color:var(--ink)}
+  .field input,.field textarea{width:100%;font-family:"Mulish";font-size:.95rem;padding:.8rem 1rem;border:1.5px solid var(--sage-line);border-radius:12px;background:var(--bg);color:var(--ink);transition:border .15s}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--green)}
+  .field textarea{resize:vertical;min-height:96px}
+  .form-msg{display:none;margin-top:14px;padding:.8rem 1rem;border-radius:12px;background:var(--sage);color:var(--green-deep);font-weight:600;font-size:.9rem}
+  .form-msg.show{display:block}
+
+  /* ---------- product detail page ---------- */
+  .product-page{padding:44px 0 90px}
+  .back-link{display:inline-flex;align-items:center;gap:.45rem;color:var(--green-deep);font-weight:600;font-size:.92rem;margin-bottom:28px;cursor:pointer;transition:gap .15s}
+  .back-link:hover{gap:.75rem}
+  .detail-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+  .detail-visual{position:relative;background:var(--sage);border-radius:24px;min-height:440px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .detail-visual svg{width:210px;position:relative;z-index:1;filter:drop-shadow(0 20px 22px rgba(31,42,36,.16))}
+  .detail-info h1{font-size:clamp(2.2rem,4vw,3.2rem);margin:12px 0 8px}
+  .detail-price{font-family:"Fraunces";font-size:2rem;font-weight:600;color:var(--green-deep);margin-bottom:20px}
+  .detail-info p.long{color:var(--ink-soft);font-size:1.08rem;margin-bottom:24px;max-width:46ch}
+  .ingredients{margin-bottom:28px}
+  .ingredients h4{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--green);margin-bottom:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:var(--sage);color:var(--green-deep);border-radius:100px;padding:.42rem .9rem;font-size:.85rem;font-weight:600}
+  .detail-cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .detail-meta{font-size:.85rem;color:var(--ink-soft)}
+  .more{margin-top:72px}
+  .more h3{font-family:"Fraunces";font-size:1.5rem;margin-bottom:24px}
+  .more-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+  .more-card{background:#fff;border:1px solid var(--sage-line);border-radius:14px;padding:16px 12px;text-align:center;cursor:pointer;transition:transform .18s,box-shadow .18s}
+  .more-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-soft)}
+  .more-card svg{width:44px;margin:0 auto 10px}
+  .more-card .mn{font-family:"Fraunces";font-size:.98rem;margin-bottom:2px}
+  .more-card .mp{font-size:.82rem;color:var(--green-deep);font-weight:700}
+
+  footer{background:var(--green-deep);color:#fff;padding:64px 0 30px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:40px}
+  footer .brand{color:#fff}
+  footer p{color:rgba(255,255,255,.7);font-size:.92rem;margin-top:14px;max-width:34ch}
+  .foot-col h4{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:16px;color:rgba(255,255,255,.6)}
+  .foot-col a{display:block;color:rgba(255,255,255,.85);font-size:.95rem;margin-bottom:10px;transition:color .15s;cursor:pointer}
+  .foot-col a:hover{color:#fff}
+  .socials{display:flex;gap:12px;margin-top:18px}
+  .socials a{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;transition:background .15s}
+  .socials a:hover{background:rgba(255,255,255,.25)}
+  .disclaimer{border-top:1px solid rgba(255,255,255,.16);padding-top:22px;font-size:.78rem;color:rgba(255,255,255,.55);line-height:1.6}
+  .disclaimer strong{color:rgba(255,255,255,.7);font-weight:600}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:880px){
+    .nav-links{position:fixed;inset:72px 0 auto 0;background:var(--bg);flex-direction:column;gap:0;padding:10px 24px 24px;border-bottom:1px solid var(--sage-line);transform:translateY(-130%);transition:transform .3s ease;box-shadow:var(--shadow-soft)}
+    .nav-links.open{transform:none}
+    .nav-links a{width:100%;padding:14px 0;border-bottom:1px solid var(--sage-line)}
+    .menu-toggle{display:block}
+    .hero-grid,.promise-grid,.contact-grid,.foot-grid,.detail-grid{grid-template-columns:1fr}
+    .hero-visual{min-height:340px;order:-1}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .promise-card{order:-1}
+    .detail-visual{min-height:320px;order:-1}
+    .more-strip{grid-template-columns:repeat(3,1fr)}
+  }
+  @media(max-width:540px){
+    .grid{grid-template-columns:1fr}
+    .nav-right .label{display:none}
+    section.block{padding:64px 0}
+    .hero{padding:48px 0 64px}
+    .more-strip{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <div class="brand" data-scroll="#top">
+      <svg class="mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 29C16 20 9 18 4 16c7-1 12 2 12 9 0-9 5-13 12-13-3 4-6 6-9 8-2 1.4-3 4.6-3 9Z" fill="#43795C"/>
+        <path d="M16 29c0-5 1-8.5 3-11" stroke="#2F5942" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      Verda
+    </div>
+    <nav class="nav-links" id="navLinks">
+      <a data-scroll="#range">Drinks</a>
+      <a data-scroll="#story">Our story</a>
+      <a data-scroll="#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <div class="cart" id="cart" title="Your basket">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="label">Basket</span> · <span class="cart-count" id="cartCount">0</span>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="storefront">
+<span id="top"></span>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy reveal">
+      <span class="eyebrow">Cold-pressed · Organic</span>
+      <h1>Detox, made <em>gentle.</em></h1>
+      <p class="lead">Plant-based drinks pressed fresh from real fruit and vegetables — a calm little ritual for your everyday wellness.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" data-scroll="#range">Shop the range</a>
+        <a class="btn btn-ghost" data-scroll="#story">Our story</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="glow"></div>
+      <svg class="leaf-accent l1" viewBox="0 0 40 60" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 2C8 14 6 40 20 58 34 40 32 14 20 2Z" fill="#9FCBAA"/><path d="M20 8v46" stroke="#5FA873" stroke-width="1.4"/></svg>
+      <svg class="leaf-accent l2" viewBox="0 0 40 60" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 2C8 14 6 40 20 58 34 40 32 14 20 2Z" fill="#C7E2CD"/><path d="M20 8v46" stroke="#7FB890" stroke-width="1.4"/></svg>
+      <svg class="hero-bottle" viewBox="0 0 120 280" xmlns="http://www.w3.org/2000/svg">
+        <defs><clipPath id="hb"><rect x="24" y="60" width="72" height="200" rx="26"/></clipPath></defs>
+        <rect x="50" y="14" width="20" height="26" rx="4" fill="#cde0d2"/>
+        <rect x="44" y="36" width="32" height="16" rx="5" fill="#bcd6c2"/>
+        <rect x="24" y="60" width="72" height="200" rx="26" fill="#eef5ef"/>
+        <g clip-path="url(#hb)"><rect x="24" y="120" width="72" height="140" fill="#5FA873"/><ellipse cx="60" cy="120" rx="36" ry="9" fill="#74b888"/></g>
+        <rect x="24" y="60" width="72" height="200" rx="26" fill="none" stroke="#d3e3d6" stroke-width="2"/>
+        <rect x="34" y="150" width="52" height="64" rx="8" fill="#ffffff" opacity=".92"/>
+        <text x="60" y="178" text-anchor="middle" font-family="Fraunces,serif" font-size="13" fill="#2F5942" font-weight="600">Verda</text>
+        <text x="60" y="196" text-anchor="middle" font-family="Mulish,sans-serif" font-size="7.5" fill="#5B6B61" letter-spacing="1.5">GREEN RESET</text>
+        <rect x="34" y="72" width="20" height="56" rx="10" fill="#ffffff" opacity=".25"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="values">
+  <div class="wrap">
+    <span><span class="dot"></span>100% organic produce</span>
+    <span><span class="dot"></span>No added sugar</span>
+    <span><span class="dot"></span>Plant-based</span>
+    <span><span class="dot"></span>Pressed to order</span>
+    <span><span class="dot"></span>Delivered fresh</span>
+  </div>
+</div>
+
+<section class="block" id="range">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">The range</span>
+      <h2>Six everyday blends</h2>
+      <p>Each bottle is a single-serve press of whole fruits, vegetables and botanicals. Tap any drink to see what's inside.</p>
+    </div>
+    <div class="grid" id="productGrid"></div>
+  </div>
+</section>
+
+<section class="block promise" id="story">
+  <div class="wrap promise-grid">
+    <div class="reveal">
+      <span class="eyebrow">Our story</span>
+      <h2>Grown on Marinduque soil</h2>
+      <p>Verda began on a small family farm on Marinduque — the heart-shaped island at the center of the Philippines, where our founder grew up among rows of ginger and lemongrass and fruit trees his grandparents tended by hand.</p>
+      <p>When he moved to the city, the thing he missed most was that just-picked freshness: fruit still warm from the sun, greens cut that morning. Verda is his way of bottling it, so a little of the island reaches your door each week.</p>
+      <ul class="promise-points">
+        <li><span class="ic">✓</span><div><strong>Island-grown</strong> — produce from Marinduque farms, picked at peak ripeness.</div></li>
+        <li><span class="ic">✓</span><div><strong>Pressed within a day</strong> so nothing loses its just-harvested taste.</div></li>
+        <li><span class="ic">✓</span><div><strong>Family roots</strong> — the same soil three generations have farmed.</div></li>
+      </ul>
+    </div>
+    <div class="promise-card reveal">
+      <div class="big">Marinduque</div>
+      <div class="big-label">the island where every drink is grown</div>
+      <hr>
+      <div class="big">&lt; 24h</div>
+      <div class="big-label">from harvest to your doorstep</div>
+      <hr>
+      <div class="big">0g</div>
+      <div class="big-label">added sugar, ever</div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-info reveal">
+      <span class="eyebrow">Get in touch</span>
+      <h2 style="font-size:2.2rem;margin:14px 0 10px">Questions, orders or wholesale</h2>
+      <p>Drop us a message and we'll get back within a day. Prefer to chat? Find us on social or come say hi.</p>
+      <div class="line"><span>✉</span> hello@verda.example</div>
+      <div class="line"><span>☎</span> +63 900 000 0000</div>
+      <div class="line"><span>⚲</span> Marinduque · delivery nationwide</div>
+      <div class="line"><span>◷</span> Mon–Sat, 8am–6pm</div>
+    </div>
+    <form class="form reveal" id="contactForm" novalidate>
+      <div class="field"><label for="name">Name</label><input id="name" type="text" placeholder="Your name" required></div>
+      <div class="field"><label for="email">Email</label><input id="email" type="email" placeholder="you@email.com" required></div>
+      <div class="field"><label for="msg">Message</label><textarea id="msg" placeholder="What can we help with?" required></textarea></div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Send message</button>
+      <div class="form-msg" id="formMsg">Thanks! This is a demo form — connect it to a free service like Formspree to receive real messages.</div>
+    </form>
+  </div>
+</section>
+</main>
+
+<section class="product-page" id="productPage" hidden></section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <span class="brand" data-scroll="#top">
+          <svg class="mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 29C16 20 9 18 4 16c7-1 12 2 12 9 0-9 5-13 12-13-3 4-6 6-9 8-2 1.4-3 4.6-3 9Z" fill="#9FCBAA"/></svg>
+          Verda
+        </span>
+        <p>Cold-pressed organic detox drinks, grown on Marinduque farms and delivered fresh for everyday wellness.</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v6h3v-6h3l1-3h-4v-2c0-.6.4-1 1-1Z"/></svg></a>
+          <a href="#" aria-label="TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M16 3c.3 2 1.6 3.6 3.6 3.9V10c-1.4 0-2.7-.4-3.8-1.1V15a5.5 5.5 0 1 1-5.5-5.5c.3 0 .6 0 .9.1v3.2a2.4 2.4 0 1 0 1.7 2.3V3H16Z"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Shop</h4>
+        <a data-scroll="#range">The range</a>
+        <a data-scroll="#range">Weekly box</a>
+        <a data-scroll="#story">Our story</a>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <a data-scroll="#contact">Contact</a>
+        <a href="#">Wholesale</a>
+        <a href="#">Delivery areas</a>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <strong>A note on wellness:</strong> Verda drinks are food products made from fruits, vegetables and botanicals. They are not intended to diagnose, treat, cure, or prevent any disease, and are not a substitute for medical advice or treatment. Always consult a qualified healthcare professional about your health. © 2026 Verda. All rights reserved. (Demo site.)
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ===== product data — edit here to change the menu ===== */
+  const products = [
+    {name:"Green Reset",  desc:"Cucumber, kale & green apple.",   price:180, color:"#5FA873", light:"#74b888",
+      long:"Crisp and clean with a bright apple finish — our most-loved morning press, light enough to drink every day.",
+      ingredients:["Cucumber","Kale","Green apple","Lemon","Mint"]},
+    {name:"Citrus Glow",  desc:"Orange, carrot & turmeric.",      price:170, color:"#E2A93F", light:"#edc066",
+      long:"Sweet citrus warmed with a little turmeric and ginger. Sunshine in a bottle, and a fan favourite for afternoons.",
+      ingredients:["Orange","Carrot","Turmeric","Ginger","Lemon"]},
+    {name:"Berry Calm",   desc:"Blueberry, acai & mint.",         price:200, color:"#7E5C9E", light:"#9a7cb5",
+      long:"Deep berry and acai smoothed with banana and a whisper of mint — rich, mellow, and quietly indulgent.",
+      ingredients:["Blueberry","Acai","Banana","Apple","Mint"]},
+    {name:"Beet Renew",   desc:"Beetroot, ginger & lemon.",       price:190, color:"#B0436A", light:"#c46685",
+      long:"Earthy beetroot lifted with fresh ginger and a squeeze of lemon. Bold, ruby-red, and surprisingly refreshing.",
+      ingredients:["Beetroot","Ginger","Lemon","Carrot","Apple"]},
+    {name:"Charcoal Mint",desc:"Coconut water, mint & lime.",     price:210, color:"#3C4A45", light:"#566761",
+      long:"Cool and faintly minty over hydrating coconut water, with a touch of activated charcoal for its signature shade.",
+      ingredients:["Coconut water","Activated charcoal","Mint","Lime","Cucumber"]},
+    {name:"Ginger Wake",  desc:"Pineapple, ginger & cayenne.",    price:180, color:"#D98E36", light:"#e6a85e",
+      long:"Sweet pineapple with a fiery ginger-and-cayenne kick — the one to reach for when you need waking up.",
+      ingredients:["Pineapple","Ginger","Cayenne","Lemon","Apple"]},
+  ];
+
+  let bottleUID = 0;
+  function bottleSVG(color, light){
+    const id = "clip" + (++bottleUID);
+    return `<svg viewBox="0 0 120 280" xmlns="http://www.w3.org/2000/svg">
+      <defs><clipPath id="${id}"><rect x="24" y="60" width="72" height="200" rx="26"/></clipPath></defs>
+      <rect x="50" y="14" width="20" height="26" rx="4" fill="#cde0d2"/>
+      <rect x="44" y="36" width="32" height="16" rx="5" fill="#bcd6c2"/>
+      <rect x="24" y="60" width="72" height="200" rx="26" fill="#eef5ef"/>
+      <g clip-path="url(#${id})"><rect x="24" y="116" width="72" height="144" fill="${color}"/><ellipse cx="60" cy="116" rx="36" ry="9" fill="${light}"/></g>
+      <rect x="24" y="60" width="72" height="200" rx="26" fill="none" stroke="#d3e3d6" stroke-width="2"/>
+      <rect x="34" y="74" width="18" height="52" rx="9" fill="#ffffff" opacity=".25"/>
+    </svg>`;
+  }
+
+  /* ===== basket state ===== */
+  const basket = new Set();
+  const cartCount = document.getElementById('cartCount');
+  const cartEl = document.getElementById('cart');
+
+  function syncAdds(){
+    cartCount.textContent = basket.size;
+    document.querySelectorAll('[data-add]').forEach(b=>{
+      const i = +b.dataset.index, on = basket.has(i), long = b.dataset.long === '1';
+      b.textContent = on ? (long ? 'Remove from basket' : 'Added \u2713') : (long ? 'Add to basket' : 'Add');
+      b.classList.toggle('added', on);
+    });
+  }
+  function bump(){ cartEl.style.transform='scale(1.08)'; setTimeout(()=>cartEl.style.transform='',150); }
+  function toggleItem(i){ basket.has(i) ? basket.delete(i) : basket.add(i); syncAdds(); bump(); }
+
+  /* ===== build the storefront grid ===== */
+  const grid = document.getElementById('productGrid');
+  products.forEach((p, i)=>{
+    const card = document.createElement('div');
+    card.className = 'card reveal';
+    card.innerHTML = `
+      <div class="bottle-wrap">${bottleSVG(p.color,p.light)}</div>
+      <h3>${p.name}</h3>
+      <div class="desc">${p.desc}</div>
+      <div class="view-hint">View details \u2192</div>
+      <div class="row">
+        <div class="price">\u20B1${p.price} <small>/ 350ml</small></div>
+        <button class="add" data-add data-index="${i}">Add</button>
+      </div>`;
+    card.querySelector('[data-add]').addEventListener('click', e=>{ e.stopPropagation(); toggleItem(i); });
+    card.addEventListener('click', ()=> openProduct(i));
+    grid.appendChild(card);
+  });
+
+  /* ===== product detail "page" ===== */
+  const storefront = document.getElementById('storefront');
+  const productPage = document.getElementById('productPage');
+
+  function buildDetail(i){
+    const p = products[i];
+    const others = products.map((x,idx)=>({...x,idx})).filter(x=>x.idx!==i);
+    productPage.innerHTML = `
+      <div class="wrap">
+        <a class="back-link" data-scroll="#range">\u2190 Back to drinks</a>
+        <div class="detail-grid">
+          <div class="detail-visual"><div class="glow"></div>${bottleSVG(p.color,p.light)}</div>
+          <div class="detail-info">
+            <span class="eyebrow">Cold-pressed · 350ml</span>
+            <h1>${p.name}</h1>
+            <div class="detail-price">\u20B1${p.price}</div>
+            <p class="long">${p.long}</p>
+            <div class="ingredients">
+              <h4>What's inside</h4>
+              <div class="chips">${p.ingredients.map(x=>`<span class="chip">${x}</span>`).join('')}</div>
+            </div>
+            <div class="detail-cta">
+              <button class="btn btn-primary" data-add data-long="1" data-index="${i}">Add to basket</button>
+              <span class="detail-meta">Pressed to order · delivered fresh within 24 hours</span>
+            </div>
+          </div>
+        </div>
+        <div class="more">
+          <h3>More from the range</h3>
+          <div class="more-strip">
+            ${others.map(o=>`
+              <div class="more-card" data-open="${o.idx}">
+                ${bottleSVG(o.color,o.light)}
+                <div class="mn">${o.name}</div>
+                <div class="mp">\u20B1${o.price}</div>
+              </div>`).join('')}
+          </div>
+        </div>
+      </div>`;
+    productPage.querySelector('[data-add]').addEventListener('click', ()=> toggleItem(i));
+    productPage.querySelectorAll('[data-open]').forEach(c=> c.addEventListener('click', ()=> openProduct(+c.dataset.open)));
+    productPage.querySelector('.back-link').addEventListener('click', ()=>{ closeProduct(); scrollToId('#range'); });
+    syncAdds();
+  }
+  function openProduct(i){ buildDetail(i); storefront.hidden = true; productPage.hidden = false; window.scrollTo({top:0,behavior:'auto'}); }
+  function closeProduct(){ productPage.hidden = true; storefront.hidden = false; }
+
+  /* ===== reliable in-page scrolling (works inside sandboxed previews) ===== */
+  function scrollToId(sel){
+    if(sel === '#top'){ window.scrollTo({top:0,behavior:'smooth'}); return; }
+    const el = document.querySelector(sel);
+    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  document.querySelectorAll('[data-scroll]').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      const target = el.dataset.scroll;
+      if(!productPage.hidden) closeProduct();
+      document.getElementById('navLinks').classList.remove('open');
+      requestAnimationFrame(()=> scrollToId(target));
+    });
+  });
+
+  /* ===== mobile menu ===== */
+  const toggle = document.getElementById('menuToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', ()=> links.classList.toggle('open'));
+
+  /* ===== contact form (demo) ===== */
+  document.getElementById('contactForm').addEventListener('submit', e=>{
+    e.preventDefault();
+    document.getElementById('formMsg').classList.add('show');
+    e.target.querySelectorAll('input,textarea').forEach(f=> f.value='');
+  });
+
+  /* ===== scroll reveal ===== */
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+
+  syncAdds();
+</script>
+</body>
+</html>
